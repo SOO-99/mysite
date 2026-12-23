@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 여행지 지도</title>
+  <!-- Leaflet: 지도를 그려 주는 무료 도구 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; font-family: sans-serif; }
+    #map { height: 100%; }
+    .back {
+      position: absolute;
+      top: 12px;
+      left: 56px;
+      z-index: 1000;
+      padding: 8px 14px;
+      background: #fff;
+      border-radius: 8px;
+      color: #222;
+      text-decoration: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .card { width: 220px; }
+    .card img { width: 100%; border-radius: 6px; }
+    .photo-empty {
+      height: 120px;
+      border-radius: 6px;
+      background: #ddd;
+      color: #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card h3 { margin: 8px 0 4px; }
+    .card .date { color: #888; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 처음으로</a>
+  <div id="map"></div>
+
+  <script>
+    // 여행지 목록: 여기만 고치면 핀과 카드가 바뀌어요.
+    // photo에 사진 파일 경로를 적으면 사진이 보여요. (예: "photos/swiss.jpg")
+    const places = [
+      { name: "스위스", lat: 46.8, lng: 8.23, date: "날짜를 적어 주세요", text: "스위스 여행 이야기를 적어 주세요.", photo: "" },
+      { name: "스페인", lat: 40.4, lng: -3.7, date: "날짜를 적어 주세요", text: "스페인 여행 이야기를 적어 주세요.", photo: "" },
+      { name: "영국",   lat: 51.5, lng: -0.13, date: "날짜를 적어 주세요", text: "영국 여행 이야기를 적어 주세요.", photo: "" }
+    ];
+
+    const map = L.map("map").setView([47, 3], 5);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    places.forEach(function (p) {
+      const photo = p.photo
+        ? '<img src="' + p.photo + '" alt="' + p.name + ' 사진">'
+        : '<div class="photo-empty">사진 자리</div>';
+      const card =
+        '<div class="card">' + photo +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="date">' + p.date + '</div>' +
+        '<p>' + p.text + '</p></div>';
+      L.marker([p.lat, p.lng]).addTo(map).bindPopup(card);
+    });
+  </script>
+</body>
+</html>
